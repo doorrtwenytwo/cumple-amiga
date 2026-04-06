@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px;
+      font-size: 2em;
+      color: white;
+      font-weight: bold;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .gallery img {
+      width: 90%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      animation: fadeIn 2s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .messages {
+      padding: 20px;
+      font-size: 1.1em;
+    }
+
+    .card {
+      background: white;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 10px;
+      width: 90%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: fadeInUp 1.5s ease;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff3f6c;
+      transform: scale(1.1);
+    }
+
+    #sorpresa {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 2s ease;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 15px;
+      color: white;
+    }
+
+    /* Corazones */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      color: red;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="las mañanitas.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<header>
+  🎂 ¡Feliz Cumpleaños! 🎂
+</header>
+
+<section class="gallery">
+  <img src="foto1.jpeg" alt="Foto 1">
+  <img src="foto2.jpeg" alt="Foto 2">
+  <img src="foto3.jpeg" alt="Foto 3">
+</section>
+
+<section class="messages">
+  <div class="card">✨ Hoy celebramos a una persona increíble, llena de luz y alegría.</div>
+  <div class="card">💖 Tu sonrisa ilumina todo a tu alrededor.</div>
+  <div class="card">🌸 Eres hermosa por dentro y por fuera.</div>
+  <div class="card">🎉 Que este día esté lleno de amor y felicidad.</div>
+  <div class="card">🌟 Nunca olvides lo especial que eres.</div>
+</section>
+
+<button onclick="activarTodo()">🎁 Presiona para la sorpresa</button>
+
+<div id="sorpresa">
+  💖 ¡Eres increíble! 💖
+</div>
+
+<footer>
+  Hecho con cariño ❤️
+</footer>
+
+<script>
+function activarTodo() {
+  document.getElementById('sorpresa').style.display = 'block';
+  document.getElementById('music').play();
+  crearCorazones();
+  iniciarFuegos();
+}
+
+function crearCorazones() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+// Fuegos artificiales simples
+function iniciarFuegos() {
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  function firework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+
+    for (let i = 0; i < 20; i++) {
+      ctx.beginPath();
+      ctx.arc(x, y, Math.random() * 3, 0, Math.PI * 2);
+      ctx.fillStyle = 'white';
+      ctx.fill();
+    }
+  }
+
+  setInterval(firework, 500);
+}
+</script>
+
+</body>
+</html>
